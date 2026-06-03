@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Despedida Eloito</title>
+<meta name="application-name" content="Despedida Eloito">
+<meta name="apple-mobile-web-app-title" content="Despedida Eloito">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A843;
+    --gold-light: #F0C96A;
+    --dark: #0A0A0A;
+    --dark2: #111111;
+    --dark3: #1A1A1A;
+    --card: #161616;
+    --border: #2A2A2A;
+    --text: #E8E8E8;
+    --muted: #666;
+    --accent: #FF4D1C;
+    --blue: #1DA1F2;
+    --green: #22C55E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== LOGIN ===== */
+  #login-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #login-screen::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(212,168,67,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  #login-screen::after {
+    content: '';
+    position: absolute;
+    bottom: -200px; right: -200px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255,77,28,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .login-logo {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: #1A1A00;
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 0 40px rgba(212,168,67,0.2);
+    overflow: hidden;
+  }
+
+  .login-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.2rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-align: center;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .login-subtitle {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 2.5rem;
+    text-transform: uppercase;
+  }
+
+  .login-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 360px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .login-card h3 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .input-group {
+    margin-bottom: 1rem;
+  }
+
+  .input-group label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .input-group input {
+    width: 100%;
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .input-group input:focus {
+    border-color: var(--gold);
+  }
+
+  .login-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    border-radius: 8px;
+    padding: 0.85rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .login-btn:hover { background: var(--gold-light); }
+  .login-btn:active { transform: scale(0.98); }
+
+  .login-error {
+    color: var(--accent);
+    font-size: 0.8rem;
+    text-align: center;
+    margin-top: 0.75rem;
+    font-family: 'Space Mono', monospace;
+    display: none;
+  }
+
+  /* ===== APP ===== */
+  #app-screen { display: none; min-height: 100vh; }
+
+  .top-bar {
+    background: var(--dark2);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .top-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .top-bar-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+  }
+
+  .user-badge {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0.3rem 0.8rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  .logout-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    padding: 0.4rem 0.8rem;
+    font-size: 0.75rem;
+    cursor: pointer;
+    font-family: 'Space Mono', monospace;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .logout-btn:hover { color: var(--text); border-color: var(--text); }
+
+  .content { padding: 1.25rem; max-width: 600px; margin: 0 auto; }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, #1A1500 0%, #0F0F00 50%, #1A0A00 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center top, rgba(212,168,67,0.15), transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-emoji { font-size: 3rem; margin-bottom: 0.5rem; }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .hero p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .countdown-strip {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .count-box {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(212,168,67,0.3);
+    border-radius: 10px;
+    padding: 0.6rem 1rem;
+    text-align: center;
+    min-width: 60px;
+  }
+
+  .count-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .count-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ===== SECTION TITLE ===== */
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* ===== DAY CARDS ===== */
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+
+  .day-header {
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .day-header:hover { background: var(--dark3); }
+
+  .day-header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .day-emoji { font-size: 1.5rem; }
+
+  .day-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    color: var(--text);
+  }
+
+  .day-date {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .day-chevron {
+    color: var(--muted);
+    font-size: 0.8rem;
+    transition: transform 0.3s;
+  }
+
+  .day-chevron.open { transform: rotate(180deg); }
+
+  .day-body {
+    display: none;
+    padding: 0 1.25rem 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .day-body.open { display: block; }
+
+  /* ===== TIMELINE ===== */
+  .timeline { padding-top: 1rem; }
+
+  .tl-item {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .tl-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 32px;
+    top: 36px;
+    bottom: -8px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .tl-time {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--gold);
+    white-space: nowrap;
+    padding-top: 0.1rem;
+    min-width: 45px;
+    text-align: right;
+  }
+
+  .tl-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 5px;
+    flex-shrink: 0;
+    box-shadow: 0 0 6px rgba(212,168,67,0.4);
+  }
+
+  .tl-dot.accent { background: var(--accent); box-shadow: 0 0 6px rgba(255,77,28,0.4); }
+  .tl-dot.blue { background: var(--blue); box-shadow: 0 0 6px rgba(29,161,242,0.4); }
+  .tl-dot.green { background: var(--green); box-shadow: 0 0 6px rgba(34,197,94,0.4); }
+
+  .tl-content { flex: 1; }
+
+  .tl-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .tl-detail {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .tl-tag {
+    display: inline-block;
+    background: rgba(212,168,67,0.1);
+    border: 1px solid rgba(212,168,67,0.3);
+    border-radius: 4px;
+    padding: 0.15rem 0.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+    margin-top: 0.3rem;
+    margin-right: 0.3rem;
+  }
+
+  .tl-tag.accent-tag {
+    background: rgba(255,77,28,0.1);
+    border-color: rgba(255,77,28,0.3);
+    color: var(--accent);
+  }
+
+  .tl-tag.green-tag {
+    background: rgba(34,197,94,0.1);
+    border-color: rgba(34,197,94,0.3);
+    color: var(--green);
+  }
+
+  /* ===== INFO CARDS ===== */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+  }
+
+  .info-card-icon { font-size: 1.5rem; margin-bottom: 0.4rem; }
+
+  .info-card-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+
+  .info-card-value {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .info-card-sub {
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+  }
+
+  /* ===== DISFRACES ===== */
+  .costume-strip {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    scrollbar-width: none;
+  }
+
+  .costume-strip::-webkit-scrollbar { display: none; }
+
+  .costume-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 0.5rem 1rem;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+  }
+
+  .costume-pill-day {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--gold);
+  }
+
+  /* ===== PRUEBAS ===== */
+  .prueba-card {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .prueba-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    min-width: 24px;
+    line-height: 1;
+  }
+
+  .prueba-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .prueba-desc {
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* ===== LOCKED CONTENT (PRINGUI) ===== */
+  .locked-item {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 0.75rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .locked-item.unlocked {
+    background: linear-gradient(135deg, rgba(212,168,67,0.05), var(--dark3));
+    border-color: rgba(212,168,67,0.3);
+    text-align: left;
+  }
+
+  .locked-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+
+  .locked-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .locked-title.unlocked-title { color: var(--gold); }
+
+  .locked-time {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .unlock-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: rgba(34,197,94,0.1);
+    border: 1px solid rgba(34,197,94,0.3);
+    border-radius: 6px;
+    padding: 0.2rem 0.6rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--green);
+    margin-bottom: 0.75rem;
+  }
+
+  .locked-content-text {
+    font-size: 0.85rem;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* ===== BOOKING REFS ===== */
+  .ref-card {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .ref-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+
+  .ref-value {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .ref-icon { font-size: 1.5rem; }
+
+  /* ===== TABS ===== */
+  .tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+
+  .tab-btn.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--dark);
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ===== IMPORTANT ALERT ===== */
+  .alert {
+    background: rgba(255,77,28,0.08);
+    border: 1px solid rgba(255,77,28,0.3);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .alert-icon { font-size: 1.1rem; flex-shrink: 0; }
+
+  .alert-text {
+    font-size: 0.8rem;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .alert-text strong { color: var(--accent); }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 1.25rem 0;
+  }
+
+  /* ===== WELCOME PRINGUI ===== */
+  .welcome-pringui {
+    background: linear-gradient(135deg, #0A0A1A 0%, #1A0A0A 100%);
+    border: 1px solid rgba(212,168,67,0.3);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .welcome-pringui h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .welcome-pringui p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ===== COSTES ===== */
+  .cost-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cost-row:last-child { border-bottom: none; }
+
+  .cost-label { font-size: 0.85rem; color: var(--text); }
+  .cost-sub { font-size: 0.7rem; color: var(--muted); }
+  .cost-total { font-family: 'Space Mono', monospace; font-size: 0.9rem; color: var(--gold); }
+  .cost-each { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--muted); }
+
+  .cost-grand {
+    background: rgba(212,168,67,0.08);
+    border: 1px solid rgba(212,168,67,0.2);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-top: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cost-grand-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+  }
+
+  .cost-grand-value {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.1rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* Pulse animation for countdown */
+  @keyframes pulse-gold {
+    0%, 100% { box-shadow: 0 0 6px rgba(212,168,67,0.4); }
+    50% { box-shadow: 0 0 16px rgba(212,168,67,0.7); }
+  }
+
+  .tl-dot { animation: pulse-gold 2s ease-in-out infinite; }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-logo"><img src="data:image/jpeg;base64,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" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div>
+  <div class="login-title">EQUIPO<br>MALDAD</div>
+  <div class="login-subtitle">FATUM ADVENIT · NEMO EVADIT</div>
+  <div class="login-card">
+    <h3>🔐 Acceso restringido</h3>
+    <div class="input-group">
+      <label>Usuario</label>
+      <input type="text" id="username-input" placeholder="tu usuario" autocomplete="off" autocapitalize="none">
+    </div>
+    <div class="input-group">
+      <label>Contraseña</label>
+      <input type="password" id="password-input" placeholder="••••••••">
+    </div>
+    <button class="login-btn" onclick="doLogin()">ENTRAR</button>
+    <div class="login-error" id="login-error">Usuario o contraseña incorrectos</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app-screen">
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <div class="top-bar-logo" id="top-bar-title">EQUIPO MALDAD</div>
+      <div class="user-badge" id="user-badge">ELIO</div>
+    </div>
+    <button class="logout-btn" onclick="doLogout()">Salir</button>
+  </div>
+  <div class="content" id="main-content"></div>
+</div>
+
+<script>
+// ===== AUTH =====
+const USERS = {
+  eliocg: { pass: 'ibicenco', name: 'ELIO', role: 'org' },
+  nasio:  { pass: 'ibicenco', name: 'NACHO', role: 'org' },
+  susito: { pass: 'ibicenco', name: 'JESÚS', role: 'org' },
+  pringui:{ pass: 'azul',     name: 'ELOY',  role: 'novio' },
+  eloito: { pass: 'prueba',   name: 'TEST',  role: 'test' }
+};
+
+let currentUser = null;
+let _countdownInterval = null;
+let _simulatedDate = null; // solo para rol 'test'
+
+function getNow() {
+  return _simulatedDate ? new Date(_simulatedDate) : new Date();
+}
+
+function doLogin() {
+  const u = document.getElementById('username-input').value.trim().toLowerCase();
+  const p = document.getElementById('password-input').value.trim();
+  if (USERS[u] && USERS[u].pass === p) {
+    currentUser = { ...USERS[u], id: u };
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app-screen').style.display = 'block';
+    document.getElementById('user-badge').textContent = currentUser.name;
+    renderApp();
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+  }
+}
+
+document.getElementById('password-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doLogin();
+});
+
+function doLogout() {
+  currentUser = null;
+  _pickedCountdown = null;
+  _pickedClueSet = null;
+  _simulatedDate = null;
+  if (_countdownInterval) { clearInterval(_countdownInterval); _countdownInterval = null; }
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('app-screen').style.display = 'none';
+  document.getElementById('username-input').value = '';
+  document.getElementById('password-input').value = '';
+  document.getElementById('login-error').style.display = 'none';
+}
+
+// ===== MODO REAL / FALSO =====
+const REAL_START = new Date('2026-06-10T09:00:00');
+function isRealMode() { return getNow() >= REAL_START; }
+
+// ===== CONTENIDO MALETA =====
+function getMaletaContent() {
+  const items = [
+    ['🩱', 'Bañador x2'],
+    ['👙', 'Triquini — imprescindible'],
+    ['👕', 'Camiseta de día x3'],
+    ['🧴', 'Protector solar'],
+    ['🩲', 'Ropa interior x4'],
+    ['🧦', 'Calcetines x4'],
+    ['🩳', 'Shorts x2'],
+    ['👔', 'Ropa de noche x2 (incluye pantalón largo)'],
+    ['👟', 'Zapatillas cómodas para bailar'],
+    ['🩴', 'Chanclas'],
+    ['🧢', 'Gorra'],
+    ['🕶️', 'Gafas de sol'],
+    ['🪥', 'Neceser básico (cepillo, pasta, desodorante, afeitado)'],
+    ['💊', 'Ibuprofeno/Turbasmin — obligatorio'],
+    ['🪪', 'DNI — sin esto no embarcas'],
+    ['🖊️', 'Los tatuajes que no te hayas puesto ya — métetelos en la maleta'],
+  ];
+  const lista = items.map(([e, t]) =>
+    '<label style="display:flex;align-items:flex-start;gap:0.6rem;margin-bottom:0.6rem;cursor:pointer">' +
+    '<input type="checkbox" style="margin-top:2px;width:16px;height:16px;flex-shrink:0;accent-color:#D4A843">' +
+    '<span style="font-size:0.85rem;color:#E8E8E8">' + e + ' ' + t + '</span>' +
+    '</label>'
+  ).join('');
+
+  const details =
+    '<details style="margin:1rem 0">' +
+    '<summary style="cursor:pointer;padding:0.6rem 1rem;background:rgba(212,168,67,0.1);border:1px solid rgba(212,168,67,0.3);border-radius:8px;font-family:monospace;font-size:0.7rem;color:#D4A843;letter-spacing:1px;list-style:none">📋 VER LISTA DE LA MALETA ▸</summary>' +
+    '<div style="margin-top:0.75rem;padding:0.75rem;background:rgba(0,0,0,0.3);border-radius:8px;border:1px solid #2A2A2A">' +
+    lista +
+    '</div>' +
+    '</details>';
+
+  return 'Mañana es el día.\nEl Equipo Maldad necesita que estés listo.\n\nUna sola maleta de mano. Nada de mochilas.\nSi no cabe, no va.\n\n' +
+    details +
+    'Solo lo que cabe. Solo lo necesario.\nEl Equipo Maldad ya tiene todo lo demás.\n\n— Equipo Maldad 😈';
+}
+
+// ===== MENSAJES REALES (a partir del 10 jun) =====
+const REAL_MESSAGES = [
+  {
+    id: 'maleta',
+    unlockAt: new Date('2026-06-10T09:00:00'),
+    emoji: '🧳',
+    title: 'HAZ LA MALETA. AHORA.',
+    lockedMsg: 'Instrucciones de preparación. Todavía no.',
+    content: getMaletaContent()
+  },
+  {
+    id: 'listo',
+    unlockAt: new Date('2026-06-10T13:00:00'),
+    emoji: '⏰',
+    title: 'INSTRUCCIONES PARA MAÑANA',
+    lockedMsg: 'Más información esta tarde.',
+    content: `Escucha bien.\n\nMañana tienes que estar listo en casa a las 7:30 de la mañana.\nNo un minuto después.\n\nA esa hora recibirás el besusmari del comienzo de la aventura.\n\nMaleta preparada. Descansado. Listo.\n\nEl Equipo Maldad estará puntual.\n¿Y tú?\n\n— Equipo Maldad 😈`
+  },
+  {
+    id: 'es_hoy',
+    unlockAt: new Date('2026-06-11T07:30:00'),
+    emoji: '🚨',
+    title: 'ES HOY',
+    lockedMsg: 'Este mensaje aún no está disponible. Paciencia.',
+    content: `Hoy es el día.\n\nEl Equipo Maldad lleva meses preparando esto.\nTú no has hecho nada. Como siempre.\n\nObedece. No preguntes.\nEsto va a ser grande.\n\nMuy grande.\n\n— Equipo Maldad 😈`
+  },
+  {
+    id: 'despegue',
+    unlockAt: new Date('2026-06-11T12:45:00'),
+    emoji: '✈️',
+    title: 'SIN VUELTA ATRÁS',
+    lockedMsg: 'Pronto sabrás más. Mucho más.',
+    content: `Ya no hay vuelta atrás.\n\nEstás en el aire.\nNo sabes adónde vas.\nNo tienes el control.\n\nEso es exactamente como tiene que ser.\n\nRelájate. El Equipo Maldad lo tiene todo bajo control.\n\n— Equipo Maldad 😈`
+  },
+  {
+    id: 'destino',
+    unlockAt: new Date('2026-06-11T15:00:00'),
+    emoji: '🌴',
+    title: 'DESTINO REVELADO',
+    lockedMsg: 'El destino se revela cuando toque. No antes.',
+    content: `Ya lo sabes, Dobby.\n\n¡IBIZA! 🌴🌊\n\nBienvenido a la isla. El Equipo Maldad te ha traído hasta aquí.\nA partir de ahora, tú no decides nada.\n\nDisfrútalo. Te lo mereces.\n\n— Equipo Maldad 😈`
+  },
+  {
+    id: 'cova',
+    unlockAt: new Date('2026-06-11T17:00:00'),
+    emoji: '🧝',
+    title: 'ESTA NOCHE',
+    lockedMsg: 'Esta noche hay algo. Pronto sabrás.',
+    content: `Esta noche vas a un lugar.\nUn lugar donde la oscuridad manda\ny la música lo llena todo.\n\nViste bien. O mal. Da igual.\nEl Equipo Maldad ya ha hablado con quien tiene que hablar.\n\n— Equipo Maldad 😈`
+  },
+  {
+    id: 'dia2_manana',
+    unlockAt: new Date('2026-06-12T09:00:00'),
+    emoji: '☀️',
+    title: 'BUENOS DÍAS, PRINGUI',
+    lockedMsg: 'Mañana habrá novedades. Descansa.',
+    content: `Buenos días.\n\nEsperamos que hayas dormido.\nPorque hoy no vas a tener mucho tiempo.\n\nEsta mañana repetimos.\nSí, ese sitio. Ese que ya conoces.\nEsa vista. Ese sabor. Esa mesa.\n\nCome bien. Come mucho.\nPorque lo que viene esta tarde y esta noche\nte va a dejar sin fuerzas.\n\nPrepárate.\n\n— Equipo Maldad 😈`
+  },
+  {
+    id: 'dia2_tarde',
+    unlockAt: new Date('2026-06-12T14:00:00'),
+    emoji: '🔥',
+    title: 'ESTO NO HA HECHO MÁS QUE EMPEZAR',
+    lockedMsg: 'Más tarde habrá un mensaje. Sigue disfrutando.',
+    content: `Dobby.\n\nEsperamos que estés bien comido.\nBien hidratado.\nBien descansado.\n\nVa a hacer falta.\n\nLo que viene esta tarde y esta noche\nno es para cualquiera.\nPero tú no eres cualquiera.\nEres el pringui del Equipo Maldad.\n\nY eso, en el fondo, es un honor.\n\n— Equipo Maldad 😈`
+  },
+  {
+    id: 'dia2_noche',
+    unlockAt: new Date('2026-06-12T22:00:00'),
+    emoji: '🌙',
+    title: 'LA NOCHE ES LARGA',
+    lockedMsg: 'Esta noche habrá un mensaje. Aguanta.',
+    content: `Dobby.\n\nEsperamos que hayas disfrutado la tarde.\nPorque la noche acaba de empezar.\n\nQueda mucho por delante.\nEl Equipo Maldad no descansa.\nY tú tampoco puedes.\n\nSigue. Aguanta. Baila.\n\n— Equipo Maldad 😈`
+  },
+  {
+    id: 'dia3_manana',
+    unlockAt: new Date('2026-06-13T09:00:00'),
+    emoji: '🕺',
+    title: 'EL ÚLTIMO DÍA',
+    lockedMsg: 'Queda un mensaje más. Todavía no.',
+    content: `Dobby.\n\nHoy es tu último día de soltero en activo.\nY vaya día que te hemos preparado.\n\nEsta noche vas a entrar en un mundo diferente.\nUn mundo de música, de color, de gente que lo da todo.\nUn mundo donde nadie se guarda nada.\n\nPrepara el cuerpo. Prepara la mente.\nEsta noche el Equipo Maldad cierra el círculo.\n\n— Equipo Maldad 😈`
+  },
+  {
+    id: 'dia3_noche',
+    unlockAt: new Date('2026-06-13T21:00:00'),
+    emoji: '👑',
+    title: 'ES TU NOCHE',
+    lockedMsg: 'El último mensaje llega esta noche.',
+    content: `Dobby.\n\nEsta es tu noche.\n\nNo hay excusas.\nNo hay límites.\nNo hay mañana.\n\nEl Equipo Maldad te entrega esta noche en bandeja.\nSolo tienes que vivirla.\n\nNemo evadit.\n\n— Equipo Maldad 😈`
+  },
+];
+
+// ===== MODO FALSO: contadores hasta finales de septiembre =====
+const FAKE_COUNTDOWNS = [
+  { target: new Date('2026-06-19T18:00:00'), label: 'PARA EL PRÓXIMO PLAN' },
+  { target: new Date('2026-07-03T18:00:00'), label: 'PARA LA SIGUIENTE AVENTURA' },
+  { target: new Date('2026-07-17T18:00:00'), label: 'PARA EL GRAN EVENTO' },
+  { target: new Date('2026-08-07T18:00:00'), label: 'PARA ESO QUE SE VIENE' },
+  { target: new Date('2026-08-21T18:00:00'), label: 'PARA LA SORPRESA' },
+  { target: new Date('2026-09-04T18:00:00'), label: 'PARA EL MOMENTO' },
+  { target: new Date('2026-09-19T18:00:00'), label: 'PARA EL ACONTECIMIENTO' },
+  { target: new Date('2026-09-26T18:00:00'), label: 'PARA ESE DÍA ESPECIAL' },
+];
+
+// ===== PISTAS FALSAS (aleatorias por sesión) =====
+// Grupos de pistas contradictorias — nieve, Europa del Este, Caribe, Asia...
+const FAKE_CLUE_SETS = [
+  // Set nieve/montaña
+  { title: '❓ PISTAS DEL DESTINO', clues: ['🏔️','❄️','⛷️','🇦🇹','🇨🇭','🌨️','🧊','🦌','🍺','🎿'] },
+  // Set Europa del Este
+  { title: '❓ PISTAS DEL DESTINO', clues: ['🇵🇱','🇷🇴','🇨🇿','🇸🇰','🏰','🌲','🍖','🇭🇺','🦅','🌃'] },
+  // Set Caribe/playa tropical
+  { title: '❓ PISTAS DEL DESTINO', clues: ['🌴','🇩🇴','🍹','🌊','🦜','☀️','🐚','🇲🇽','🌺','🏄'] },
+  // Set Asia
+  { title: '❓ PISTAS DEL DESTINO', clues: ['🇯🇵','🍜','⛩️','🐉','🎋','🥢','🌸','🇹🇭','🛺','🎑'] },
+  // Set mix caótico para volverle loco
+  { title: '❓ PISTAS DEL DESTINO', clues: ['🇩🇪','🏔️','🌴','🇷🇴','🍹','❄️','🎿','🦜','🇵🇱','🌊'] },
+  // Set Escandinavia
+  { title: '❓ PISTAS DEL DESTINO', clues: ['🇳🇴','🇸🇪','🇫🇮','🌌','🦌','❄️','🛳️','🐋','⚓','🌅'] },
+  // Set Latinoamérica
+  { title: '❓ PISTAS DEL DESTINO', clues: ['🇧🇷','🎉','🌴','🇨🇴','💃','🎊','🌺','🍻','🎶','🏖️'] },
+];
+
+let _pickedClueSet = null;
+function getPickedClueSet() {
+  if (!_pickedClueSet) {
+    _pickedClueSet = FAKE_CLUE_SETS[Math.floor(Math.random() * FAKE_CLUE_SETS.length)];
+  }
+  return _pickedClueSet;
+}
+
+let _pickedCountdown = null;
+function getPickedCountdown() {
+  if (!_pickedCountdown) {
+    const future = FAKE_COUNTDOWNS.filter(c => c.target > getNow());
+    _pickedCountdown = future.length > 0
+      ? future[Math.floor(Math.random() * future.length)]
+      : FAKE_COUNTDOWNS[FAKE_COUNTDOWNS.length - 1];
+  }
+  return _pickedCountdown;
+}
+
+// Mensajes falsos: todos bloqueados, tiempos relativos al contador falso elegido
+function getFakeMessages(picked) {
+  const base = picked.target.getTime();
+  const h = 3600000;
+  return [
+    { id:'f1', unlockAt: new Date(base - 72*h), emoji:'📦', title:'ALGO SE PREPARA',   lockedMsg:'Cuando llegue el momento, lo sabrás.' },
+    { id:'f2', unlockAt: new Date(base - 48*h), emoji:'🔒', title:'AÚN NO',             lockedMsg:'Todavía no. Pero ya falta poco.' },
+    { id:'f3', unlockAt: new Date(base - 24*h), emoji:'⏳', title:'CASI',               lockedMsg:'Muy pronto.' },
+    { id:'f4', unlockAt: new Date(base),         emoji:'🚨', title:'PRONTO',            lockedMsg:'El Equipo Maldad está listo. ¿Y tú?' },
+    { id:'f5', unlockAt: new Date(base + 20*h),  emoji:'🎯', title:'EN PROCESO',        lockedMsg:'Sigue. No pares.' },
+  ];
+}
+
+// ===== HELPERS =====
+function getCountdown(targetDate) {
+  const diff = targetDate - getNow();
+  if (diff <= 0) return { d:0, h:0, m:0, s:0 };
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  return { d, h, m, s };
+}
+
+function formatTimeLeft(dt) {
+  const diff = dt - getNow();
+  if (diff <= 0) return null;
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  if (d > 0) return `en ${d}d ${h}h`;
+  if (h > 0) return `en ${h}h ${m}m`;
+  return `en ${m} min`;
+}
+
+// ===== TABS =====
+function switchTab(tabId, groupId) {
+  document.querySelectorAll(`[data-group="${groupId}"]`).forEach(el => {
+    el.classList.remove('active');
+  });
+  document.getElementById(tabId).classList.add('active');
+  document.querySelectorAll(`[data-tab="${groupId}"]`).forEach(btn => {
+    btn.classList.remove('active');
+    if (btn.dataset.target === tabId) btn.classList.add('active');
+  });
+}
+
+function toggleDay(id) {
+  const body = document.getElementById('body-' + id);
+  const chev = document.getElementById('chev-' + id);
+  body.classList.toggle('open');
+  chev.classList.toggle('open');
+}
+
+// ===== RENDER =====
+function renderApp() {
+  const c = document.getElementById('main-content');
+  if (currentUser.role === 'novio' || currentUser.role === 'test') {
+    c.innerHTML = renderPringui();
+  } else {
+    c.innerHTML = renderOrg();
+  }
+  startCountdown();
+}
+
+function startCountdown() {
+  if (_countdownInterval) { clearInterval(_countdownInterval); _countdownInterval = null; }
+  const isPringui = currentUser.role === 'novio' || currentUser.role === 'test';
+
+  let targetDate, label;
+  if (isPringui) {
+    if (isRealMode()) {
+      const next = REAL_MESSAGES.find(m => getNow() < m.unlockAt);
+      targetDate = next ? next.unlockAt : REAL_MESSAGES[REAL_MESSAGES.length-1].unlockAt;
+      label = next ? `PARA "${next.title}"` : 'EL VIAJE HA TERMINADO';
+    } else {
+      const picked = getPickedCountdown();
+      targetDate = picked.target;
+      label = picked.label;
+    }
+    const labelEl = document.getElementById('cd-label');
+    if (labelEl) labelEl.textContent = label;
+  } else {
+    targetDate = new Date('2026-06-11T12:45:00');
+  }
+
+  function update() {
+    const { d, h, m, s } = getCountdown(targetDate);
+    const cd = document.getElementById('cd-d');
+    const ch = document.getElementById('cd-h');
+    const cm = document.getElementById('cd-m');
+    const cs = document.getElementById('cd-s');
+    if (cd) cd.textContent = String(d).padStart(2,'0');
+    if (ch) ch.textContent = String(h).padStart(2,'0');
+    if (cm) cm.textContent = String(m).padStart(2,'0');
+    if (cs) cs.textContent = String(s).padStart(2,'0');
+  }
+  update();
+  // Solo tick real si no hay fecha simulada
+  if (!_simulatedDate) {
+    _countdownInterval = setInterval(update, 1000);
+  }
+}
+
+// ===== ORG VIEW =====
+function renderOrg() {
+  return `
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-emoji">🌴</div>
+      <h1>IBIZA 2026</h1>
+      <p>Despedida de soltero · Top Secret · Equipo Maldad</p>
+      <div class="countdown-strip">
+        <div class="count-box"><div class="count-num" id="cd-d">--</div><div class="count-label">Días</div></div>
+        <div class="count-box"><div class="count-num" id="cd-h">--</div><div class="count-label">Horas</div></div>
+        <div class="count-box"><div class="count-num" id="cd-m">--</div><div class="count-label">Min</div></div>
+        <div class="count-box"><div class="count-num" id="cd-s">--</div><div class="count-label">Seg</div></div>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="main" data-target="tab-plan" data-group="main" onclick="switchTab('tab-plan','main')">📅 Itinerario</button>
+      <button class="tab-btn" data-tab="main" data-target="tab-disfraces" data-group="main" onclick="switchTab('tab-disfraces','main')">🎭 Disfraces</button>
+      <button class="tab-btn" data-tab="main" data-target="tab-pruebas" data-group="main" onclick="switchTab('tab-pruebas','main')">🎯 Pruebas</button>
+      <button class="tab-btn" data-tab="main" data-target="tab-reservas" data-group="main" onclick="switchTab('tab-reservas','main')">🎟️ Reservas</button>
+    </div>
+
+    <!-- TAB PLAN -->
+    <div id="tab-plan" class="tab-content active" data-group="main">
+
+      <!-- DÍA 1 -->
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay('d1')">
+          <div class="day-header-left">
+            <div class="day-emoji">✈️</div>
+            <div>
+              <div class="day-name">JUEVES 11 — LLEGADA</div>
+              <div class="day-date">11 JUNIO 2026</div>
+            </div>
+          </div>
+          <div class="day-chevron" id="chev-d1">▼</div>
+        </div>
+        <div class="day-body" id="body-d1">
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-time">12:45</div>
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <div class="tl-title">✈️ Vuelo FR5232 · Sevilla → Ibiza</div>
+                <div class="tl-detail">Salida Sevilla. Eloy va de Dobby con antifaz — no sabe el destino hasta que aterriza.</div>
+                <span class="tl-tag">RESERVA A2JMFQ</span>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-time">14:10</div>
+              <div class="tl-dot accent"></div>
+              <div class="tl-content">
+                <div class="tl-title">🛬 Aterrizaje Ibiza — ¡SE REVELA EL DESTINO!</div>
+                <div class="tl-detail">Se le quita el antifaz. Primera reacción del novio. Varita mágica en acción.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-time">14:30</div>
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <div class="tl-title">🚗 Recogida coche · OK Mobility</div>
+                <div class="tl-detail">Terminal aeropuerto. Llevar: DNI + carnet conducir + tarjeta crédito (Amex/Visa/MC).</div>
+                <span class="tl-tag">RESERVA 10624192</span>
+                <span class="tl-tag">VW T-CROSS</span>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-time">15:00</div>
+              <div class="tl-dot green"></div>
+              <div class="tl-content">
+                <div class="tl-title">🏨 Check-in · Eurostars Puerto de Ibiza</div>
+                <div class="tl-detail">C/ Carlos III, 24. 2 habitaciones Doble Deluxe. Parking: Es Pratet a 260m.</div>
+                <span class="tl-tag">SYN3259-111335</span>
+                <span class="tl-tag green-tag">DESAYUNO INCL.</span>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-time">Noche</div>
+              <div class="tl-dot accent"></div>
+              <div class="tl-content">
+                <div class="tl-title">🎉 Cova Santa — Lista Andrei</div>
+                <div class="tl-detail">Lista gratis + pulserita + copas de regalo para los 4. Promotor: Andrei ✅ confirmado.</div>
+                <span class="tl-tag green-tag">GRATIS X4</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DÍA 2 -->
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay('d2')">
+          <div class="day-header-left">
+            <div class="day-emoji">🔥</div>
+            <div>
+              <div class="day-name">VIERNES 12 — EL DÍA GRANDE</div>
+              <div class="day-date">12 JUNIO 2026</div>
+            </div>
+          </div>
+          <div class="day-chevron" id="chev-d2">▼</div>
+        </div>
+        <div class="day-body" id="body-d2">
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-time">Mañana</div>
+              <div class="tl-dot blue"></div>
+              <div class="tl-content">
+                <div class="tl-title">🏖️ Playa Es Boldado</div>
+                <div class="tl-detail">Eloy con camiseta ninja. Pruebas y retos en la playa.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-time">15:00</div>
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <div class="tl-title">🍽️ Comida · Restaurante Es Boldado</div>
+                <div class="tl-detail">Reserva confirmada para 4 personas.</div>
+                <span class="tl-tag green-tag">CONFIRMADO ✅</span>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-time">17:00</div>
+              <div class="tl-dot accent"></div>
+              <div class="tl-content">
+                <div class="tl-title">🎵 CALVIN HARRIS @ Ushuaïa Ibiza</div>
+                <div class="tl-detail">4 entradas Standard. 2 packs 5 bebidas mixtas (10 consumiciones). Eloy con camiseta de pruebas.</div>
+                <span class="tl-tag accent-tag">CT46ABBF</span>
+                <span class="tl-tag">10 BEBIDAS</span>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-time">23:30</div>
+              <div class="tl-dot accent"></div>
+              <div class="tl-content">
+                <div class="tl-title">🌙 DOM DOLLA @ HÏ Ibiza</div>
+                <div class="tl-detail">4 entradas (entrada antes de 1AM). 1 pack agua + 2 packs bebidas mixtas. Entrar con tiempo.</div>
+                <span class="tl-tag accent-tag">CT46ABD2</span>
+                <span class="tl-tag">5 AGUA + 10 BEBIDAS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DÍA 3 -->
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay('d3')">
+          <div class="day-header-left">
+            <div class="day-emoji">🌺</div>
+            <div>
+              <div class="day-name">SÁBADO 13 — FLOWER POWER</div>
+              <div class="day-date">13 JUNIO 2026</div>
+            </div>
+          </div>
+          <div class="day-chevron" id="chev-d3">▼</div>
+        </div>
+        <div class="day-body" id="body-d3">
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-time">Mañana</div>
+              <div class="tl-dot blue"></div>
+              <div class="tl-content">
+                <div class="tl-title">🌅 Desayuno + recuperación</div>
+                <div class="tl-detail">Desayuno hotel 7:30-10:30. Día libre para descansar y preparar el disfraz de Austin Powers.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-time">Tarde</div>
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <div class="tl-title">🏖️ Playa + cena</div>
+                <div class="tl-detail">Tarde libre. Cenar antes de ir a Pacha.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-time">Noche</div>
+              <div class="tl-dot accent"></div>
+              <div class="tl-content">
+                <div class="tl-title">🌺 FLOWER POWER @ Pacha Ibiza</div>
+                <div class="tl-detail">Fiesta inauguración temporada. 2 entradas gratis + 2 a 28€ (zona restaurante + 3 copas c/u). Gestionar con Andrei quién entra en cada modalidad.</div>
+                <span class="tl-tag accent-tag">⚠️ PENDIENTE ANDREI</span>
+                <span class="tl-tag">2 GRATIS + 2x28€</span>
+              </div>
+            </div>
+          </div>
+          <div class="alert" style="margin-top:1rem">
+            <div class="alert-icon">⚠️</div>
+            <div class="alert-text"><strong>Pendiente:</strong> Confirmar con Andrei quién entra gratis y quién paga 28€, y gestionar el pago de las 2 entradas de pago.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DÍA 4 -->
+      <div class="day-card">
+        <div class="day-header" onclick="toggleDay('d4')">
+          <div class="day-header-left">
+            <div class="day-emoji">🏠</div>
+            <div>
+              <div class="day-name">DOMINGO 14 — VUELTA A CASA</div>
+              <div class="day-date">14 JUNIO 2026</div>
+            </div>
+          </div>
+          <div class="day-chevron" id="chev-d4">▼</div>
+        </div>
+        <div class="day-body" id="body-d4">
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-time">12:00</div>
+              <div class="tl-dot accent"></div>
+              <div class="tl-content">
+                <div class="tl-title">🏨 Check-out hotel</div>
+                <div class="tl-detail">Salida antes de las 12:00h. Pagar impuesto turismo sostenible: 39,60€ en recepción.</div>
+                <span class="tl-tag accent-tag">39,60€ EN HOTEL</span>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-time">12:30</div>
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <div class="tl-title">🚗 Devolución coche · OK Mobility</div>
+                <div class="tl-detail">Aeropuerto P2, planta 3. Seguir indicaciones parking hasta plaza OK Mobility.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-time">15:00</div>
+              <div class="tl-dot green"></div>
+              <div class="tl-content">
+                <div class="tl-title">✈️ Vuelo FR5231 · Ibiza → Sevilla</div>
+                <div class="tl-detail">Llegada Sevilla 16:25h. Fin de la operación. Misión cumplida. 🎉</div>
+                <span class="tl-tag">RESERVA A2JMFQ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TAB DISFRACES -->
+    <div id="tab-disfraces" class="tab-content" data-group="main">
+      <div class="section-title">🎭 Plan de disfraces</div>
+
+      <div class="prueba-card">
+        <div class="prueba-num">J11</div>
+        <div>
+          <div class="prueba-title">✈️ Avión — DOBBY el elfo doméstico</div>
+          <div class="prueba-desc">Disfraz Dobby completo ✅ comprado. Antifaz puesto en el avión, no sabe el destino. Varita mágica ✅ comprada para dar juego en aeropuerto y hotel.</div>
+        </div>
+      </div>
+
+      <div class="prueba-card">
+        <div class="prueba-num">V12</div>
+        <div>
+          <div class="prueba-title">🏖️ Playa — Ninja encubierto</div>
+          <div class="prueba-desc">Camiseta "Pregúntame por mi disfraz de ninja" ✅ comprada. Se la pone cubriendo la cabeza → disfraz de ninja instantáneo.</div>
+        </div>
+      </div>
+
+      <div class="prueba-card">
+        <div class="prueba-num">V12</div>
+        <div>
+          <div class="prueba-title">🎵 Ushuaïa + HÏ — Camiseta de pruebas</div>
+          <div class="prueba-desc">Camiseta de pruebas de soltero ✅ comprada. El grupo le va pintando retos durante el día. Llega a los conciertos con la camiseta marcada.</div>
+        </div>
+      </div>
+
+      <div class="prueba-card">
+        <div class="prueba-num">S13</div>
+        <div>
+          <div class="prueba-title">🌺 Flower Power — AUSTIN POWERS</div>
+          <div class="prueba-desc">Disfraz Austin Powers completo para Pacha. El resto del grupo: look años 60-70 (camisas flores, pelucas hippie, gafas redondas).</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TAB PRUEBAS -->
+    <div id="tab-pruebas" class="tab-content" data-group="main">
+      <div class="section-title">🎯 Pruebas y retos</div>
+
+      ${[
+        ['JUEVES', 'El Antifaz', 'En el avión con antifaz puesto — no sabe adónde va hasta aterrizar.'],
+        ['JUEVES', 'Varita Mágica', 'Tiene que usar la varita para todo: pedir cosas, abrir puertas, convencer a desconocidos de que les ha hechizado.'],
+        ['VIERNES', 'Misión Fotográfica', 'Lista de 10 fotos que tiene que conseguir durante el día (foto con policía, con turista alemán, con perro...). Cada fallo = penitencia.'],
+        ['VIERNES', 'El Ninja Revelado', 'Con la camiseta ninja tiene que convencer a 3 desconocidos de que va disfrazado.'],
+        ['VIERNES', 'Camiseta de Pruebas', 'El grupo le pinta retos en la camiseta durante el día. Cada reto completado = una bebida gratis de los packs.'],
+        ['VIERNES', 'El Embajador', 'En Ushuaïa tiene que presentarse a 3 personas distintas con un nombre falso ridículo.'],
+        ['VIERNES', 'Los Tatuajes', 'Enseña todos los tatuajes a las chicas que haya alrededor. Ellas eligen cuál les gusta más y le dan un beso ahí. Vosotros elegís 2 cada uno — varias rondas, el que gane acompaña a Eloy en su siguiente prueba.'],
+        ['VIERNES', 'El Discurso', 'A medianoche en HÏ, discurso de 1 minuto sobre por qué quiere casarse. Vídeo obligatorio.'],
+        ['SÁBADO', 'El Currículum', 'Se le entrega un expediente con sus mayores vergüenzas y tiene que defenderse como si fuera una entrevista de trabajo.'],
+        ['SÁBADO', 'El Modelo', 'En la playa tiene que conseguir que alguien le haga una sesión de fotos posando como modelo.'],
+        ['SÁBADO', 'Adivina la Canción', 'En Flower Power, cada canción que suene tiene 10 segundos para decir el título — si falla, bebe.'],
+        ['SÁBADO', 'El Bizum', 'Foto ridícula suya, la subimos todos a IG. Tiene que recaudar dinero por bizum a nuestros teléfonos para pagarse los chupitos.'],
+      ].map(([dia, titulo, desc], i) => `
+        <div class="prueba-card">
+          <div class="prueba-num">${i+1}</div>
+          <div>
+            <div class="prueba-title">${titulo} <span class="tl-tag" style="font-size:0.5rem;vertical-align:middle">${dia}</span></div>
+            <div class="prueba-desc">${desc}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+
+    <!-- TAB RESERVAS -->
+    <div id="tab-reservas" class="tab-content" data-group="main">
+      <div class="section-title">🎟️ Reservas confirmadas</div>
+
+      <div class="ref-card">
+        <div>
+          <div class="ref-label">Vuelos Ryanair</div>
+          <div class="ref-value">A2JMFQ</div>
+          <div class="info-card-sub">FR5232 SVQ→IBZ 12:45 / FR5231 IBZ→SVQ 15:00</div>
+        </div>
+        <div class="ref-icon">✈️</div>
+      </div>
+
+      <div class="ref-card">
+        <div>
+          <div class="ref-label">Hotel · Eurostars Puerto de Ibiza</div>
+          <div class="ref-value">SYN3259-111335</div>
+          <div class="info-card-sub">PIN: 3P4VHC3B9Z · 2 hab Doble Deluxe · 11-14 jun</div>
+        </div>
+        <div class="ref-icon">🏨</div>
+      </div>
+
+      <div class="ref-card">
+        <div>
+          <div class="ref-label">Coche · OK Mobility</div>
+          <div class="ref-value">10624192</div>
+          <div class="info-card-sub">VW T-Cross · Recogida 14:30 / Devolución P2 pl.3 12:30</div>
+        </div>
+        <div class="ref-icon">🚗</div>
+      </div>
+
+      <div class="ref-card">
+        <div>
+          <div class="ref-label">Dom Dolla @ HÏ Ibiza</div>
+          <div class="ref-value">CT46ABD2</div>
+          <div class="info-card-sub">4 entradas · 1 pack agua · 2 packs mixtas · antes 1AM</div>
+        </div>
+        <div class="ref-icon">🌙</div>
+      </div>
+
+      <div class="ref-card">
+        <div>
+          <div class="ref-label">Calvin Harris @ Ushuaïa</div>
+          <div class="ref-value">CT46ABBF</div>
+          <div class="info-card-sub">4 entradas Standard · 2 packs 5 bebidas mixtas · 17:00h</div>
+        </div>
+        <div class="ref-icon">🎵</div>
+      </div>
+
+      <div class="alert">
+        <div class="alert-icon">⚠️</div>
+        <div class="alert-text"><strong>Pendiente:</strong> Confirmar Flower Power @ Pacha con Andrei — 2 gratis + 2 a 28€. Acordar quién entra en cada modalidad.</div>
+      </div>
+
+      <div class="alert" style="background:rgba(34,197,94,0.06);border-color:rgba(34,197,94,0.2)">
+        <div class="alert-icon">✅</div>
+        <div class="alert-text" style="color:#22C55E"><strong>Cova Santa:</strong> Lista Andrei confirmada — gratis + pulserita + copas para los 4.</div>
+      </div>
+    </div>
+
+  `;
+}
+
+// ===== PRINGUI VIEW =====
+function renderPringui() {
+  const real = isRealMode();
+  const picked = real ? null : getPickedCountdown();
+  const messages = real ? REAL_MESSAGES : getFakeMessages(picked);
+  const cdLabel = real
+    ? (() => { const next = REAL_MESSAGES.find(m => getNow() < m.unlockAt); return next ? `PARA "${next.title}"` : 'EL VIAJE HA TERMINADO'; })()
+    : picked.label;
+
+  const itemsHTML = messages.map(item => {
+    const unlocked = getNow() >= item.unlockAt;
+    const timeLeft = formatTimeLeft(item.unlockAt);
+    return `
+      <div class="locked-item ${unlocked ? 'unlocked' : ''}">
+        ${unlocked ? `
+          <div class="unlock-badge">🔓 DESBLOQUEADO</div>
+          <div class="locked-title unlocked-title">${item.emoji} ${item.title}</div>
+          <div class="divider" style="margin:0.75rem 0"></div>
+          <div class="locked-content-text">${(item.content||'').replace(/\n/g,'<br>')}</div>
+        ` : `
+          <div style="display:flex;align-items:center;gap:0.75rem">
+            <div style="font-size:1.8rem">🔒</div>
+            <div>
+              <div class="locked-title">${item.emoji} ${item.title}</div>
+              <div class="locked-time">${timeLeft ? timeLeft : 'próximamente'}</div>
+              <div style="margin-top:0.3rem;font-size:0.75rem;color:var(--muted);font-style:italic">"${item.lockedMsg}"</div>
+            </div>
+          </div>
+        `}
+      </div>
+    `;
+  }).join('');
+
+  const simVal = _simulatedDate || new Date().toISOString().slice(0,16);
+
+  return `
+    ${currentUser.role === 'test' ? `
+    <div style="background:rgba(255,77,28,0.08);border:1px solid rgba(255,77,28,0.4);border-radius:12px;padding:1rem 1.25rem;margin-bottom:1.25rem">
+      <div style="font-family:'Space Mono',monospace;font-size:0.6rem;color:#FF4D1C;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.75rem">🧪 MODO TEST — SIMULAR FECHA</div>
+      <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap">
+        <input type="datetime-local" id="sim-date-input"
+          style="background:var(--dark3);border:1px solid var(--border);border-radius:8px;padding:0.5rem 0.75rem;color:var(--text);font-family:'Space Mono',monospace;font-size:0.75rem;flex:1;min-width:180px;outline:none"
+          value="${simVal}">
+        <button onclick="applySimDate()"
+          style="background:#FF4D1C;border:none;border-radius:8px;padding:0.5rem 1rem;color:white;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:1px;cursor:pointer;white-space:nowrap">
+          APLICAR
+        </button>
+        <button onclick="resetSimDate()"
+          style="background:var(--dark3);border:1px solid var(--border);border-radius:8px;padding:0.5rem 1rem;color:var(--muted);font-family:'Space Mono',monospace;font-size:0.65rem;cursor:pointer;white-space:nowrap">
+          AHORA
+        </button>
+      </div>
+      <div style="margin-top:0.5rem;font-family:'Space Mono',monospace;font-size:0.6rem;color:var(--muted)">
+        Simulando: <span style="color:#FF4D1C">${_simulatedDate ? _simulatedDate.replace('T',' ') : 'fecha real'}</span>
+      </div>
+      <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.75rem">
+        ${[
+          ['Antes del viaje', '2026-06-09T08:00'],
+          ['10 jun 09:00',    '2026-06-10T09:00'],
+          ['10 jun 13:00',    '2026-06-10T13:00'],
+          ['11 jun 07:30',    '2026-06-11T07:30'],
+          ['11 jun 12:45',    '2026-06-11T12:45'],
+          ['11 jun 15:00',    '2026-06-11T15:00'],
+          ['11 jun 17:00',    '2026-06-11T17:00'],
+          ['12 jun 09:00',    '2026-06-12T09:00'],
+          ['12 jun 14:00',    '2026-06-12T14:00'],
+          ['12 jun 22:00',    '2026-06-12T22:00'],
+          ['13 jun 09:00',    '2026-06-13T09:00'],
+          ['13 jun 21:00',    '2026-06-13T21:00'],
+        ].map(([lbl, val]) => `
+          <button onclick="setSimDate('${val}')"
+            style="background:var(--dark3);border:1px solid var(--border);border-radius:6px;padding:0.3rem 0.6rem;color:var(--muted);font-family:'Space Mono',monospace;font-size:0.55rem;cursor:pointer;letter-spacing:0.5px">
+            ${lbl}
+          </button>
+        `).join('')}
+      </div>
+    </div>
+    ` : ''}
+    <div class="welcome-pringui">
+      <div style="font-size:3rem;margin-bottom:0.5rem">😈</div>
+      <h2>BIENVENIDO, PRINGUI</h2>
+      <p>El Equipo Maldad ha preparado algo especial.<br>Ni preguntes. Ni intentes averiguarlo.</p>
+    </div>
+
+    <div style="margin-bottom:1.5rem">
+      <div style="font-family:'Space Mono',monospace;font-size:0.6rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.75rem;text-align:center" id="cd-label">${cdLabel}</div>
+      <div class="countdown-strip" style="justify-content:center">
+        <div class="count-box"><div class="count-num" id="cd-d">--</div><div class="count-label">Días</div></div>
+        <div class="count-box"><div class="count-num" id="cd-h">--</div><div class="count-label">Horas</div></div>
+        <div class="count-box"><div class="count-num" id="cd-m">--</div><div class="count-label">Min</div></div>
+        <div class="count-box"><div class="count-num" id="cd-s">--</div><div class="count-label">Seg</div></div>
+      </div>
+    </div>
+
+    <div class="section-title">📦 Mensajes del Equipo Maldad</div>
+    ${!real ? `
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem;margin-bottom:1rem">
+      <div style="font-family:'Space Mono',monospace;font-size:0.6rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem">❓ PISTAS DEL DESTINO</div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.6rem;justify-content:center;font-size:2rem">
+        ${getPickedClueSet().clues.map(c => `<span>${c}</span>`).join('')}
+      </div>
+      <div style="margin-top:0.85rem;font-family:'Space Mono',monospace;font-size:0.6rem;color:var(--muted);text-align:center;letter-spacing:1px">¿Sabes adónde vas? Nosotros sí. 😈</div>
+    </div>
+    ` : ''}
+    ${itemsHTML}
+
+    <div style="margin-top:1.5rem;padding:1rem;background:var(--card);border:1px solid var(--border);border-radius:12px;text-align:center">
+      <div style="font-size:1.2rem;margin-bottom:0.3rem">😈</div>
+      <div style="font-family:'Space Mono',monospace;font-size:0.6rem;color:var(--muted);letter-spacing:2px">NEMO EVADIT</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem;font-style:italic">Nadie escapa del Equipo Maldad.</div>
+    </div>
+  `;
+}
+
+function applySimDate() {
+  const val = document.getElementById('sim-date-input').value;
+  if (!val) return;
+  _simulatedDate = val;
+  _pickedCountdown = null;
+  _pickedClueSet = null;
+  document.getElementById('main-content').innerHTML = renderPringui();
+  startCountdown();
+}
+
+function resetSimDate() {
+  _simulatedDate = null;
+  _pickedCountdown = null;
+  _pickedClueSet = null;
+  document.getElementById('main-content').innerHTML = renderPringui();
+  startCountdown();
+}
+
+function setSimDate(val) {
+  _simulatedDate = val;
+  _pickedCountdown = null;
+  _pickedClueSet = null;
+  document.getElementById('main-content').innerHTML = renderPringui();
+  startCountdown();
+}
+</script>
+</body>
+</html>
